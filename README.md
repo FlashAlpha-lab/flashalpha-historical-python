@@ -5,8 +5,8 @@ every live analytics endpoint. Ask what GEX, gamma flip, VRP, narrative, max
 pain, or the full stock summary looked like at any **minute back to
 2017-01-03**, in the same response shape as the live API.
 
-Coverage: SPY 2017-01-03 → today, with daily extensions; more symbols
-added on demand.
+Coverage: SPY from 2017-01-03 and 200+ other symbols. Call `tickers()` to see
+each symbol's dates.
 
 > **Point-in-time replay since 2017.** Backtest dealer positioning (GEX, VRP,
 > vanna/charm, max pain) at any minute since 2017-01-03, then trade the same
@@ -30,11 +30,12 @@ hx = FlashAlphaHistorical("YOUR_API_KEY")
 # One snapshot — what dealer positioning looked like during the COVID crash
 snap = hx.exposure_summary("SPY", at="2020-03-16T15:30:00")
 print(snap["regime"], snap["exposures"]["net_gex"])
-# → the regime label and net GEX in dollars, e.g. 'negative_gamma' -1250000000 (illustrative)
+# Prints the regime label and net GEX in dollars.
 ```
 
 The `at=` parameter accepts strings (`"2026-03-05T15:30:00"` or
-`"2026-03-05"` → defaults to 16:00 ET), `datetime` objects, or `date` objects.
+`"2026-03-05"`), `datetime` objects, or `date` objects. A date-only `at`
+resolves to the session close: 15:55 ET for exposure endpoints such as `gex`.
 
 ### Sample response
 
@@ -50,7 +51,7 @@ gex = hx.gex("AAPL", at="2026-03-20T11:30:00", expiration="2026-03-27")
 {
   "symbol": "AAPL",
   "underlying_price": 250.0,
-  "as_of": "2026-03-20T15:30:00Z",
+  "as_of": "2026-03-20T11:30:00",
   "gamma_flip": 246.5,
   "gamma_flip_status": "available",
   "net_gex": 412500000,
