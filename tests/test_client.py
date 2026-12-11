@@ -202,7 +202,7 @@ def test_sell_window_sends_at_and_returns_the_answer():
         json={
             "symbol": "SPY",
             "session": "2026-10-16",
-            "spot": 772.255,
+            "spot": 500.0,
             "quoted_at": "2026-10-16T13:35:00Z",
             "legs_indicative": False,
             "windows": [
@@ -214,8 +214,8 @@ def test_sell_window_sends_at_and_returns_the_answer():
                         {
                             "structure": "short_put",
                             "exit": "expiry",
-                            "legs": [{"side": "sell", "quantity": 1, "type": "put", "strike": 754, "delta": -0.098, "bid": 0.69, "ask": 0.7}],
-                            "mid_credit": 0.695,
+                            "legs": [{"side": "sell", "quantity": 1, "type": "put", "strike": 480, "delta": -0.1, "bid": 1.0, "ask": 1.2}],
+                            "mid_credit": 1.1,
                         }
                     ],
                 },
@@ -225,7 +225,7 @@ def test_sell_window_sends_at_and_returns_the_answer():
         status=200,
     )
     answer = FlashAlphaHistorical("KEY").sell_window("SPY", at="2026-10-16T09:35:00")
-    assert answer["windows"][0]["candidates"][0]["mid_credit"] == 0.695
+    assert answer["windows"][0]["candidates"][0]["mid_credit"] == 1.1
     assert "at=2026-10-16T09%3A35%3A00" in responses.calls[0].request.url
 
 

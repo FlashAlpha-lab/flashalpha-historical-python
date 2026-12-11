@@ -1,8 +1,8 @@
 # FlashAlpha Historical — Python SDK
 
 > Point-in-time replay of every live FlashAlpha analytics endpoint.
-> SPY 2017-01-03 → present, extended forward as new data is published;
-> additional symbols on demand.
+> Coverage: SPY from 2017-01-03 and 200+ other symbols. Call `tickers()` to
+> see each symbol's dates.
 
 This is the historical (point-in-time) Python SDK. For current-minute
 analytics, see the companion `flashalpha` package — same endpoint
