@@ -61,7 +61,7 @@ classifiers = [
 dependencies = ["requests>=2.33.0"]
 
 [project.urls]
-Homepage = "https://historical.flashalpha.com"
+Homepage = "https://flashalpha.com/docs/historical-api"
 Documentation = "https://flashalpha.com/docs/historical"
 Repository = "https://github.com/FlashAlpha-lab/flashalpha-historical-python"
 Issues = "https://github.com/FlashAlpha-lab/flashalpha-historical-python/issues"
