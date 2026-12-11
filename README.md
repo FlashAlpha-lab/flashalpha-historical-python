@@ -30,7 +30,7 @@ hx = FlashAlphaHistorical("YOUR_API_KEY")
 # One snapshot — what dealer positioning looked like during the COVID crash
 snap = hx.exposure_summary("SPY", at="2020-03-16T15:30:00")
 print(snap["regime"], snap["exposures"]["net_gex"])
-# → 'negative_gamma' -2633970601
+# → the regime label and net GEX in dollars, e.g. 'negative_gamma' -1250000000 (illustrative)
 ```
 
 The `at=` parameter accepts strings (`"2026-03-05T15:30:00"` or
