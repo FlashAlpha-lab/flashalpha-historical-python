@@ -4,7 +4,7 @@ A complete options backtester in one file. It replays the FlashAlpha Historical 
 exits from the same endpoint outputs you would read live (dealer gamma, the volatility risk premium, implied and
 realized vol), fills trades at real historical bid and ask quotes, and writes every trade to CSV.
 
-Guide: [How to Backtest Options Strategies in Python](https://flashalpha.com/articles/how-to-backtest-options-strategies-python-flashalpha-historical-api)
+Guide: [How to Backtest Options Strategies in Python](https://flashalpha.com/articles/how-to-backtest-options-strategies-python-flashalpha-historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-python&utm_content=backtester)
 
 The same backtester exists in [JavaScript](https://github.com/FlashAlpha-lab/flashalpha-historical-js/tree/main/examples/backtester),
 [Go](https://github.com/FlashAlpha-lab/flashalpha-historical-go/tree/main/examples/backtester),

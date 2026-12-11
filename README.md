@@ -36,6 +36,63 @@ print(snap["regime"], snap["exposures"]["net_gex"])
 The `at=` parameter accepts strings (`"2026-03-05T15:30:00"` or
 `"2026-03-05"` → defaults to 16:00 ET), `datetime` objects, or `date` objects.
 
+### Sample response
+
+A GEX replay for AAPL, one expiry, at 11:30 ET on 2026-03-20:
+
+```python
+gex = hx.gex("AAPL", at="2026-03-20T11:30:00", expiration="2026-03-27")
+```
+
+> Sample response, trimmed. Values are illustrative, not market data. Your key returns live numbers in the same shape.
+
+```json
+{
+  "symbol": "AAPL",
+  "underlying_price": 250.0,
+  "as_of": "2026-03-20T15:30:00Z",
+  "gamma_flip": 246.5,
+  "gamma_flip_status": "available",
+  "net_gex": 412500000,
+  "net_gex_label": "positive",
+  "strikes": [
+    {
+      "strike": 245.0,
+      "call_gex": 38200000,
+      "put_gex": -51700000,
+      "net_gex": -13500000,
+      "call_oi": 8400,
+      "put_oi": 11300
+    },
+    {
+      "strike": 250.0,
+      "call_gex": 96400000,
+      "put_gex": -42100000,
+      "net_gex": 54300000,
+      "call_oi": 21500,
+      "put_oi": 9200
+    },
+    {
+      "strike": 255.0,
+      "call_gex": 71800000,
+      "put_gex": -9600000,
+      "net_gex": 62200000,
+      "call_oi": 16900,
+      "put_oi": 2300
+    }
+  ],
+  "endpoint_version": "2026.12.04",
+  "archive_as_of": {
+    "equity_feed": "2026-03-20T15:30:00Z",
+    "equity_options_feed": "2026-03-20T15:30:00Z",
+    "oi_feed": "2026-03-19T20:00:00Z"
+  }
+}
+```
+
+The full response lists every strike of the expiry. `archive_as_of` shows when the
+replayed rows were stored; see [Data provenance](#data-provenance-data_as_of) below.
+
 ## sell-window replay: what did it say on any session since 2018?
 
 [sell-window](https://flashalpha.com/docs/lab-api-strategies-sell-window?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-python&utm_content=sell-window) answers "should you sell options today?" every session for SPY, QQQ and IWM. Option sellers get wiped out on a few bad days. sell-window tells you which days to stay out, and on the days it says sell, it hands you the trades: which expiry, which strikes and how to exit. Every session, for SPY, QQQ and IWM. More than 5 million backtests led to this one endpoint.
@@ -135,8 +192,8 @@ whose inputs precede the requested instant by more than the study tolerates.
   contract in the payload, depending on the endpoint. `data_as_of` describes the feeds
   behind it.
 
-Full reference: <https://flashalpha.com/docs/lab-api-overview#response-envelope> and the
-methodology whitepaper at <https://flashalpha.com/methodology#freshness-reporting>.
+Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-overview?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-python&utm_content=data-provenance#response-envelope) and the
+[methodology whitepaper](https://flashalpha.com/methodology?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-python&utm_content=data-provenance#freshness-reporting).
 ## Backtesting
 
 The SDK ships with replay utilities that turn any endpoint into an iterator
