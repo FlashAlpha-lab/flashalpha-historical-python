@@ -202,7 +202,7 @@ def test_sell_window_sends_at_and_returns_the_answer():
         json={
             "symbol": "SPY",
             "session": "2026-10-16",
-            "spot": 772.255,
+            "spot": 500.0,
             "quoted_at": "2026-10-16T13:35:00Z",
             "legs_indicative": False,
             "windows": [
@@ -214,8 +214,8 @@ def test_sell_window_sends_at_and_returns_the_answer():
                         {
                             "structure": "short_put",
                             "exit": "expiry",
-                            "legs": [{"side": "sell", "quantity": 1, "type": "put", "strike": 754, "delta": -0.098, "bid": 0.69, "ask": 0.7}],
-                            "mid_credit": 0.695,
+                            "legs": [{"side": "sell", "quantity": 1, "type": "put", "strike": 480, "delta": -0.1, "bid": 1.0, "ask": 1.2}],
+                            "mid_credit": 1.1,
                         }
                     ],
                 },
@@ -225,7 +225,7 @@ def test_sell_window_sends_at_and_returns_the_answer():
         status=200,
     )
     answer = FlashAlphaHistorical("KEY").sell_window("SPY", at="2026-10-16T09:35:00")
-    assert answer["windows"][0]["candidates"][0]["mid_credit"] == 0.695
+    assert answer["windows"][0]["candidates"][0]["mid_credit"] == 1.1
     assert "at=2026-10-16T09%3A35%3A00" in responses.calls[0].request.url
 
 
@@ -242,7 +242,7 @@ def test_sell_window_invalid_at_raises():
 
 # ── Expiry impact / strike dependency ───────────────────────────────
 #
-# Fixtures are real production responses captured 2026-11-19 (lists trimmed).
+# Fixtures contain synthetic values for response-shape tests.
 
 FIXTURES = Path(__file__).parent / "fixtures"
 AT = "2026-10-09T15:55:00"
@@ -266,15 +266,15 @@ def test_expiry_impact_sends_at_expiry_and_limit_and_returns_every_level():
     )
     assert result["selected_expiry"] == "2026-10-09"
     assert result["excluding_expiry"]["status"] == "available"
-    assert result["impact"]["removed_gross_share_pct"] == pytest.approx(27.355976302706107)
-    assert result["impact"]["largest_gross_reductions"][0]["strike"] == 778
+    assert result["impact"]["removed_gross_share_pct"] == pytest.approx(24.0)
+    assert result["impact"]["largest_gross_reductions"][0]["strike"] == 500
     assert result["impact"]["strongest_remaining_concentrations"][1]["excluded_share_at_strike_pct"] < 1
-    assert result["strikes"][2]["strike"] == 60
-    assert result["facts"][0]["supporting_values"]["gross_share_pct"] == pytest.approx(27.355976302706107)
+    assert result["strikes"][2]["strike"] == 260
+    assert result["facts"][0]["supporting_values"]["gross_share_pct"] == pytest.approx(24.0)
     assert result["reasons"][0]["code"] == "historical_model_reconstruction"
     assert result["pricing_basis"] == "historical_quote_repriced_dated_inputs"
     assert result["data_as_of"]["equity_feed"] is None
-    assert result["archive_as_of"]["node"] == "f3"
+    assert result["archive_as_of"]["node"] == "replay-1"
     assert result["archive_as_of"]["oi_feed"] == "2026-10-08T20:00:00Z"
 
 
@@ -310,8 +310,8 @@ def test_strike_dependency_returns_every_level():
     assert result["by_expiry"][0]["call_gex_usd"] == 0
     assert result["by_expiry"][2]["calendar_days_to_expiry"] == 6
     assert result["dominant_expiry"] == "2026-12-18"
-    assert result["dominant_expiry_share_pct"] == pytest.approx(29.844720445178503)
-    assert result["archive_as_of"]["node"] == "f3"
+    assert result["dominant_expiry_share_pct"] == pytest.approx(30.0)
+    assert result["archive_as_of"]["node"] == "replay-1"
 
 
 @pytest.mark.parametrize(

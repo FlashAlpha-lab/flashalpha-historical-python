@@ -178,5 +178,5 @@ strategy, not the dataset's full minute resolution.
 
 ## Playground
 
-Same Swagger UI as live, with the `at=` parameter exposed on every
-historical-capable endpoint: https://lab.flashalpha.com/swagger
+The Historical API playground sends requests with the `at=` parameter on every
+historical-capable endpoint: https://flashalpha.com/docs/historical-playground

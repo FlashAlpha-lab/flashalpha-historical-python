@@ -1,10 +1,10 @@
 {
   "strike": 670,
-  "distance_from_spot_pct": -13.92655494247853,
-  "gross_gex_usd": 115634632.87571214,
-  "net_gex_usd": -95819046.48603098,
-  "call_gex_usd": 9907793.194840586,
-  "put_gex_usd": -105726839.68087156,
+  "distance_from_spot_pct": 34.0,
+  "gross_gex_usd": 100000000.0,
+  "net_gex_usd": -80000000.0,
+  "call_gex_usd": 10000000.0,
+  "put_gex_usd": -90000000.0,
   "contract_count": 60,
   "by_expiry": [
     {
@@ -15,12 +15,12 @@
       "settlement_at": null,
       "settlement_status": "unknown",
       "calendar_days_to_expiry": 4,
-      "gross_share_pct": 0.0026251306222739787,
-      "share_of_strike_gross_pct": 0.0026251306222739787,
-      "gross_gex_usd": 3035.560157574413,
-      "net_gex_usd": -3035.560157574413,
+      "gross_share_pct": 0.01,
+      "share_of_strike_gross_pct": 0.01,
+      "gross_gex_usd": 10000.0,
+      "net_gex_usd": -10000.0,
       "call_gex_usd": 0,
-      "put_gex_usd": -3035.560157574413,
+      "put_gex_usd": -10000.0,
       "contract_count": 2
     },
     {
@@ -31,12 +31,12 @@
       "settlement_at": null,
       "settlement_status": "unknown",
       "calendar_days_to_expiry": 5,
-      "gross_share_pct": 0.05464826069067519,
-      "share_of_strike_gross_pct": 0.05464826069067519,
-      "gross_gex_usd": 63192.31562262437,
-      "net_gex_usd": -63192.31562262437,
+      "gross_share_pct": 0.05,
+      "share_of_strike_gross_pct": 0.05,
+      "gross_gex_usd": 50000.0,
+      "net_gex_usd": -50000.0,
       "call_gex_usd": 0,
-      "put_gex_usd": -63192.31562262437,
+      "put_gex_usd": -50000.0,
       "contract_count": 2
     },
     {
@@ -47,20 +47,20 @@
       "settlement_at": null,
       "settlement_status": "unknown",
       "calendar_days_to_expiry": 6,
-      "gross_share_pct": 0.4462196855682832,
-      "share_of_strike_gross_pct": 0.4462196855682832,
-      "gross_gex_usd": 515984.4952260413,
-      "net_gex_usd": -515984.4952260413,
+      "gross_share_pct": 0.5,
+      "share_of_strike_gross_pct": 0.5,
+      "gross_gex_usd": 500000.0,
+      "net_gex_usd": -500000.0,
       "call_gex_usd": 0,
-      "put_gex_usd": -515984.4952260413,
+      "put_gex_usd": -500000.0,
       "contract_count": 2
     }
   ],
   "dominant_expiry": "2026-12-18",
-  "dominant_expiry_share_pct": 29.844720445178503,
+  "dominant_expiry_share_pct": 30.0,
   "symbol": "SPY",
-  "underlying_price": 778.405,
-  "snapshot_id": "9850cd4be38b33b949b57c1907487349a879726d521bb805cd67e22bfd244aeb",
+  "underlying_price": 500.0,
+  "snapshot_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
   "generated_at": "2026-10-09T19:55:00Z",
   "quote_at": "2026-10-09T19:55:00Z",
   "greeks_oldest_at": "2026-10-09T19:55:00Z",
@@ -76,13 +76,13 @@
     },
     {
       "code": "expiry_clock_unverified",
-      "message": "Excluded 302 contract(s): expiry_clock_unverified.",
-      "contract_count": 302
+      "message": "Excluded 300 contract(s): expiry_clock_unverified.",
+      "contract_count": 300
     },
     {
       "code": "gamma_unavailable",
-      "message": "Excluded 880 contract(s): gamma_unavailable.",
-      "contract_count": 880
+      "message": "Excluded 900 contract(s): gamma_unavailable.",
+      "contract_count": 900
     },
     {
       "code": "oi_vintage_unknown",
@@ -92,16 +92,16 @@
   ],
   "oi_as_of": null,
   "oi_vintage_status": "unknown",
-  "eligible_contract_count": 12078,
-  "rejected_contract_count": 1182,
-  "observed_min_strike": 50,
-  "observed_max_strike": 1480,
+  "eligible_contract_count": 10000,
+  "rejected_contract_count": 1200,
+  "observed_min_strike": 250,
+  "observed_max_strike": 750,
   "gex_unit": "usd_delta_notional_per_1pct_move",
   "sign_convention": "calls_positive_puts_negative",
   "analysis_type": "strike_attribution",
   "endpoint_version": "2026.09.30",
   "data_as_of": {
-    "node": "f3",
+    "node": "replay-1",
     "equity_feed": null,
     "equity_options_feed": null,
     "index_feed": null,
@@ -113,7 +113,7 @@
     "macro_feed": null
   },
   "archive_as_of": {
-    "node": "f3",
+    "node": "replay-1",
     "equity_feed": "2026-10-09T19:55:00Z",
     "equity_options_feed": "2026-10-09T19:55:00Z",
     "index_feed": null,

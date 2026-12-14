@@ -5,8 +5,8 @@ every live analytics endpoint. Ask what GEX, gamma flip, VRP, narrative, max
 pain, or the full stock summary looked like at any **minute back to
 2017-01-03**, in the same response shape as the live API.
 
-Coverage: SPY 2017-01-03 → today, with daily extensions; more symbols
-added on demand.
+Coverage: SPY from 2017-01-03 and 200+ other symbols. Call `tickers()` to see
+each symbol's dates.
 
 > **Point-in-time replay since 2017.** Backtest dealer positioning (GEX, VRP,
 > vanna/charm, max pain) at any minute since 2017-01-03, then trade the same
@@ -30,11 +30,69 @@ hx = FlashAlphaHistorical("YOUR_API_KEY")
 # One snapshot — what dealer positioning looked like during the COVID crash
 snap = hx.exposure_summary("SPY", at="2020-03-16T15:30:00")
 print(snap["regime"], snap["exposures"]["net_gex"])
-# → 'negative_gamma' -2633970601
+# Prints the regime label and net GEX in dollars.
 ```
 
 The `at=` parameter accepts strings (`"2026-03-05T15:30:00"` or
-`"2026-03-05"` → defaults to 16:00 ET), `datetime` objects, or `date` objects.
+`"2026-03-05"`), `datetime` objects, or `date` objects. A date-only `at`
+resolves to the session close: 15:55 ET for exposure endpoints such as `gex`.
+
+### Sample response
+
+A GEX replay for AAPL, one expiry, at 11:30 ET on 2026-03-20:
+
+```python
+gex = hx.gex("AAPL", at="2026-03-20T11:30:00", expiration="2026-03-27")
+```
+
+> Sample response, trimmed. Values are illustrative, not market data. Your key returns live numbers in the same shape.
+
+```json
+{
+  "symbol": "AAPL",
+  "underlying_price": 250.0,
+  "as_of": "2026-03-20T11:30:00",
+  "gamma_flip": 246.5,
+  "gamma_flip_status": "available",
+  "net_gex": 412500000,
+  "net_gex_label": "positive",
+  "strikes": [
+    {
+      "strike": 245.0,
+      "call_gex": 38200000,
+      "put_gex": -51700000,
+      "net_gex": -13500000,
+      "call_oi": 8400,
+      "put_oi": 11300
+    },
+    {
+      "strike": 250.0,
+      "call_gex": 96400000,
+      "put_gex": -42100000,
+      "net_gex": 54300000,
+      "call_oi": 21500,
+      "put_oi": 9200
+    },
+    {
+      "strike": 255.0,
+      "call_gex": 71800000,
+      "put_gex": -9600000,
+      "net_gex": 62200000,
+      "call_oi": 16900,
+      "put_oi": 2300
+    }
+  ],
+  "endpoint_version": "2026.12.04",
+  "archive_as_of": {
+    "equity_feed": "2026-03-20T15:30:00Z",
+    "equity_options_feed": "2026-03-20T15:30:00Z",
+    "oi_feed": "2026-03-19T20:00:00Z"
+  }
+}
+```
+
+The full response lists every strike of the expiry. `archive_as_of` shows when the
+replayed rows were stored; see [Data provenance](#data-provenance-data_as_of) below.
 
 ## sell-window replay: what did it say on any session since 2018?
 
@@ -135,8 +193,8 @@ whose inputs precede the requested instant by more than the study tolerates.
   contract in the payload, depending on the endpoint. `data_as_of` describes the feeds
   behind it.
 
-Full reference: <https://flashalpha.com/docs/lab-api-overview#response-envelope> and the
-methodology whitepaper at <https://flashalpha.com/methodology#freshness-reporting>.
+Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-overview?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-python&utm_content=data-provenance#response-envelope) and the
+[methodology whitepaper](https://flashalpha.com/methodology?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-python&utm_content=data-provenance#freshness-reporting).
 ## Backtesting
 
 The SDK ships with replay utilities that turn any endpoint into an iterator

@@ -1,8 +1,8 @@
 """FlashAlpha Historical Python SDK.
 
-Point-in-time replay of every live FlashAlpha analytics endpoint. SPY
-2017-01-03 → present, extended forward as new data is published; more symbols
-added on demand.
+Point-in-time replay of every live FlashAlpha analytics endpoint. Coverage:
+SPY from 2017-01-03 and 200+ other symbols. Call tickers() to see each
+symbol's dates.
 
 Quickstart
 ----------
