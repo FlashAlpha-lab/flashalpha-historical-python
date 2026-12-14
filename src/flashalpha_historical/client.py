@@ -64,7 +64,9 @@ def _format_at(at: AtLike) -> str:
 
     Accepts:
         - ``"2026-03-05T15:30:00"`` — minute-level
-        - ``"2026-03-05"``          — defaults to 16:00 ET (session close)
+        - ``"2026-03-05"``          — the session close: 15:55 ET for exposure,
+                                      expected-move and dispersion endpoints,
+                                      16:00 ET for the rest
         - ``datetime``              — formatted as ``yyyy-MM-ddTHH:mm:ss``
         - ``date``                  — formatted as ``yyyy-MM-dd``
     """
