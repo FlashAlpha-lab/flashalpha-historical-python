@@ -1,7 +1,7 @@
 # flashalpha-historical
 
 Python SDK for the **FlashAlpha Historical API** — point-in-time replay of
-every live analytics endpoint. Ask what GEX, gamma flip, VRP, narrative, max
+the live analytics endpoints. Ask what GEX, gamma flip, VRP, narrative, max
 pain, or the full stock summary looked like at any **minute back to
 2017-01-03**, in the same response shape as the live API.
 
@@ -17,7 +17,7 @@ each symbol's dates.
 pip install flashalpha-historical
 ```
 
-Requires Python 3.10+. Same `X-Api-Key` you use for `api.flashalpha.com`.
+Requires Python 3.10+. Same `X-Api-Key` you use for `lab.flashalpha.com`.
 **Alpha plan or higher** on every endpoint.
 
 ## Quickstart
@@ -362,8 +362,8 @@ MIT
 
 ## Get access
 
-The Historical API requires the **Alpha tier ($1,499/mo)**: the only public source
-of aggregate vanna/charm exposure and point-in-time replay since 2017.
+The Historical API requires the **Alpha tier ($1,499/mo)**. It replays GEX, VRP and
+aggregate vanna and charm exposure at any minute, with SPY from 2017-01-03.
 
 Quant teams, prop desks, and vol funds:
 **[flashalpha.com/for-quant-teams](https://flashalpha.com/for-quant-teams?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-python)**
