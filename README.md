@@ -242,7 +242,7 @@ for at, snap in replay(hx, "exposure_summary", "SPY",
           snap["exposures"]["net_gex"])
 ```
 
-> **Quota note:** historical calls do not count toward your daily plan quota.
+> **Quota note:** historical calls count against your daily plan quota (shared with the live API).
 > Up to 4 run at once per account; more return HTTP 429 `concurrency_limit`.
 > 1-minute replay = 390 calls per analytic per day, so coarsen with
 > `step_minutes=15` or `step_minutes=30` for development loops.

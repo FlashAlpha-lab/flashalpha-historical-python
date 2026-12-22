@@ -137,7 +137,7 @@ snap: StockSummaryResponse = hx.stock_summary("SPY", at="2020-03-16T15:30:00")
   (`vrp`, `adv_volatility`).
 - **Pro / Enterprise**: bespoke; contact sales.
 
-Historical requests do not count toward the daily limit. Up to 4 run at once per
+Historical requests count toward the same daily limit. Up to 4 run at once per
 account; more return HTTP 429 `concurrency_limit`.
 
 ## Links
