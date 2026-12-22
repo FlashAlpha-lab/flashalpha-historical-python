@@ -68,11 +68,11 @@ nearest available minute.
   output. (Growth+)
 - `GET /v1/vrp/{symbol}?at=...` — Variance Risk Premium dashboard.
   (Alpha+)
-- `GET /v1/maxpain/{symbol}?at=...` — max pain dashboard. (Basic+)
-- `GET /v1/exposure/expiry-impact/{symbol}?at=...` - Compares the current SPY or QQQ gamma distribution with the same captured inputs after excluding one expiry. Requires Alpha or higher.
-- `GET /v1/exposure/strike-dependency/{symbol}?at=...&strike=...` - Attributes the gamma at one exact observed SPY or QQQ strike to its expiries: does the level depend on a single maturity? Requires Alpha or higher.
+- `GET /v1/maxpain/{symbol}?at=...` — max pain dashboard. (Growth+)
+- `GET /v1/exposure/expiry-impact/{symbol}?at=...` - Compares the current SPY or QQQ gamma distribution with the same captured inputs after excluding one expiry. Requires Growth or higher (Growth: the last 12 months; Alpha: the full archive).
+- `GET /v1/exposure/strike-dependency/{symbol}?at=...&strike=...` - Attributes the gamma at one exact observed SPY or QQQ strike to its expiries: does the level depend on a single maturity? Requires Growth or higher (Growth: the last 12 months; Alpha: the full archive).
 
-## sell-window replay (Alpha+)
+## sell-window replay (Growth+)
 
 `hx.sell_window(symbol, at="<session>T09:35:00")` calls `GET /v1/strategies/sell-window/{symbol}?at=...`. It replays the answer to "should you sell options today?" for SPY, QQQ and IWM on any session since 2018, with sell, skip or unavailable per listed expiry and the trades to place, strikes included. `at=<session>T09:35:00` returns the backtest's entry strikes. Own response shape (`SellWindowResponse`), not the strategy decision envelope. More than 5 million backtests led to this endpoint.
 
@@ -130,10 +130,15 @@ snap: StockSummaryResponse = hx.stock_summary("SPY", at="2020-03-16T15:30:00")
 
 ## Tier breakdown
 
-- **Alpha**: full historical replay of `exposure_summary`,
-  `exposure_levels`, `zero_dte`, `maxpain`, `stock_summary`, `vrp`.
-- **Growth**: adds `exposure_narrative`.
+- **Growth**: replay of the endpoints the Growth plan has live (`exposure_summary`,
+  `exposure_levels`, `exposure_narrative`, `zero_dte`, `maxpain`, `stock_summary`,
+  expiry impact, strike dependency, sell-window and more) for the last 12 months.
+- **Alpha**: the full archive since 2017-01-03, plus the Alpha-only endpoints
+  (`vrp`, `adv_volatility`).
 - **Pro / Enterprise**: bespoke; contact sales.
+
+Historical requests count toward the same daily limit. Up to 4 run at once per
+account; more return HTTP 429 `concurrency_limit`.
 
 ## Links
 

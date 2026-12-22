@@ -374,7 +374,8 @@ class FlashAlphaHistorical:
         Replays the same calculation at ``at`` on historical.flashalpha.com. A
         date-only ``at`` uses 15:55 ET. Results are model reconstructions from
         archived quotes; original publication and OI revision times are
-        unverified. Requires Alpha or higher. Other symbols return 422
+        unverified. Requires Growth or higher (Growth: the last 12 months; Alpha:
+        the full archive). Other symbols return 422
         ``unsupported_symbol``.
         """
         params: dict[str, Any] = {"at": _format_at(at)}
@@ -397,7 +398,8 @@ class FlashAlphaHistorical:
         Replays the same calculation at ``at`` on historical.flashalpha.com. A
         date-only ``at`` uses 15:55 ET. Results are model reconstructions from
         archived quotes; original publication and OI revision times are
-        unverified. Requires Alpha or higher. Other symbols return 422
+        unverified. Requires Growth or higher (Growth: the last 12 months; Alpha:
+        the full archive). Other symbols return 422
         ``unsupported_symbol``.
         """
         return self._get(
@@ -491,7 +493,8 @@ class FlashAlphaHistorical:
     ``at="<session>T09:35:00"`` returns the backtest's entry strikes. The session
     switches at the close: a date-only ``at`` reads 16:00 ET and returns the answer
     for the next session. Any symbol other than SPY, QQQ or IWM returns every
-    window as ``unavailable``. Requires Alpha+.
+    window as ``unavailable``. Requires Growth+ (Growth: the last 12 months;
+    Alpha: any session since 2018).
 
     Docs: https://flashalpha.com/docs/historical-sell-window
     """

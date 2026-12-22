@@ -1736,7 +1736,8 @@ class SellWindowResponse(TypedDict, total=False):
 # ── Expiry impact / strike dependency (SPY, QQQ) ────────────────────
 #
 # Typed models for ``GET /v1/exposure/expiry-impact/{symbol}?at=...`` and
-# ``GET /v1/exposure/strike-dependency/{symbol}?at=...`` (Alpha+). Both responses
+# ``GET /v1/exposure/strike-dependency/{symbol}?at=...`` (Growth+; Growth: the last
+# 12 months, Alpha: the full archive). Both responses
 # carry the same metadata fields (``GammaContextMetadata``). Every ``*_usd``
 # value is GEX in USD per 1% move; ``*_pct`` values are 0-100. Timestamps are
 # ISO-8601 UTC strings and expiries are ``yyyy-MM-dd`` strings.
@@ -1849,7 +1850,7 @@ class GammaContextFact(TypedDict, total=False):
 
 
 class ExpiryImpactResponse(GammaContextMetadata, total=False):
-    """Expiry impact from ``GET /v1/exposure/expiry-impact/{symbol}?at=...`` (Alpha+).
+    """Expiry impact from ``GET /v1/exposure/expiry-impact/{symbol}?at=...`` (Growth+).
 
     Compares the current SPY or QQQ gamma distribution with the same captured
     inputs after excluding one expiry. Spot, Greeks and open interest are held
@@ -1878,7 +1879,7 @@ class ExpiryImpactResponse(GammaContextMetadata, total=False):
 
 
 class StrikeDependencyResponse(GammaContextMetadata, total=False):
-    """Strike dependency from ``GET /v1/exposure/strike-dependency/{symbol}?at=...`` (Alpha+).
+    """Strike dependency from ``GET /v1/exposure/strike-dependency/{symbol}?at=...`` (Growth+).
 
     Attributes the gamma at one exact observed SPY or QQQ strike to its expiries:
     does the level depend on a single maturity? It reports concentration at that
