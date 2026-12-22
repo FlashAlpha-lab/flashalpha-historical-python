@@ -68,7 +68,7 @@ nearest available minute.
   output. (Growth+)
 - `GET /v1/vrp/{symbol}?at=...` — Variance Risk Premium dashboard.
   (Alpha+)
-- `GET /v1/maxpain/{symbol}?at=...` — max pain dashboard. (Basic+)
+- `GET /v1/maxpain/{symbol}?at=...` — max pain dashboard. (Growth+)
 - `GET /v1/exposure/expiry-impact/{symbol}?at=...` - Compares the current SPY or QQQ gamma distribution with the same captured inputs after excluding one expiry. Requires Growth or higher (Growth: the last 12 months; Alpha: the full archive).
 - `GET /v1/exposure/strike-dependency/{symbol}?at=...&strike=...` - Attributes the gamma at one exact observed SPY or QQQ strike to its expiries: does the level depend on a single maturity? Requires Growth or higher (Growth: the last 12 months; Alpha: the full archive).
 
