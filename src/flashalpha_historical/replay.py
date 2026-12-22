@@ -135,8 +135,8 @@ def iter_minutes(
     in ``[start, end]``.
 
     Default cadence is 1 minute. Use ``step_minutes=5`` (or 15, 30) for coarser
-    backtests — Historical API quota is shared with live, so spamming 390 calls
-    per day per analytic burns through it fast.
+    backtests. Historical requests do not count toward the daily quota, but
+    only 4 run at once per account, so 390 calls per day per analytic take time.
     """
     if step_minutes <= 0:
         raise ValueError("step_minutes must be positive")

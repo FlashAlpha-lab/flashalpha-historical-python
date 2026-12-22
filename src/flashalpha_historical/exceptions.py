@@ -22,8 +22,10 @@ class AuthenticationError(FlashAlphaHistoricalError):
 
 
 class TierRestrictedError(FlashAlphaHistoricalError):
-    """Raised when the user's tier is below Alpha (403). Every Historical
-    endpoint requires an Alpha plan or higher."""
+    """Raised when the plan does not cover the request (403). The Historical
+    API needs Growth or higher. Growth covers the last 12 months (an older date
+    returns ``required_plan: "Alpha"`` with ``earliest_date``); Alpha covers the
+    full archive and the Alpha-only endpoints."""
 
     def __init__(
         self,
@@ -61,8 +63,9 @@ class InsufficientDataError(FlashAlphaHistoricalError):
 
 
 class RateLimitError(FlashAlphaHistoricalError):
-    """Raised when the daily quota is exhausted (429). Quota is shared with
-    the live API."""
+    """Raised on HTTP 429. Historical requests do not count toward the daily
+    quota; a 429 means more than 4 historical requests were in flight for the
+    account (``concurrency_limit``). Retry when one completes."""
 
     def __init__(self, message: str, retry_after: int | None = None, **kwargs):
         super().__init__(message, **kwargs)

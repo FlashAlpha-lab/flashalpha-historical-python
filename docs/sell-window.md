@@ -123,7 +123,7 @@ See [every backtested trade](https://flashalpha.com/articles/sell-window-backtes
 - **The bar came first.** For each test, what would count as a pass was written down before running it. Rules built on the VIX curve and on price trend failed, so they were thrown out.
 - **What it did not win is reported.** In 2017, a calm year with no selloff to avoid, its Sharpe ratio was 1.55 against 1.70 for selling every day.
 - **No hindsight.** Each answer uses only the previous session's close. Trades enter at 09:35 ET at that day's quotes, fill halfway to the bid or ask, pay $1 a contract and are valued every day.
-- **Check it yourself.** On Alpha, replay any session since 2018 through the historical API and get the answer it gives, strikes included.
+- **Check it yourself.** Replay a past session through the historical API and get the answer it gives, strikes included: the last 12 months on Growth, any session since 2018 on Alpha.
 
 ## Forward test
 
@@ -131,7 +131,7 @@ A backtest shows the past, so the forward test runs in public. A paper bot follo
 
 ## Plans
 
-Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting any past session needs Alpha or higher. See [plans](https://flashalpha.com/pricing).
+Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive. See [plans](https://flashalpha.com/pricing).
 
 ## FAQ
 
@@ -161,7 +161,7 @@ More than 5 million backtests, then against 1,000 random schedules that skip the
 
 ### Can I check the results myself?
 
-Yes. That is what this package is for: replay any session since 2018 and get the answer it gives, strikes included.
+Yes. That is what this package is for: replay a past session and get the answer it gives, strikes included: the last 12 months on Growth, any session since 2018 on Alpha.
 
 ### I already have a strategy. How do I use it?
 
@@ -173,7 +173,7 @@ SPY, QQQ and IWM. Any other symbol returns HTTP 200 with every window `unavailab
 
 ### Which plan do I need?
 
-Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting any past session needs Alpha or higher.
+Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive.
 
 ### How do I follow it going forward?
 

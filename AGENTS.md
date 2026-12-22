@@ -26,7 +26,7 @@ package instead (no `at=` parameter required).
 
 ## sell-window replay: route sell-or-skip backtests here
 
-Use `hx.sell_window(symbol, at="<session>T09:35:00")` when the user wants to backtest or verify sell-window, the FlashAlpha endpoint that answers "should you sell options today?" for SPY, QQQ and IWM. It returns the answer for any session since 2018, strikes included, and needs Alpha or higher. The backtests entered at 09:35 ET, so `at=<session>T09:35:00` returns the backtest's entry strikes. The session switches at the close, so an `at` after the close, including a date-only `at` (read as 16:00 ET), returns the answer for the next session. An `at` before the archive starts returns every window as `unavailable`. An `at` before the open can return candidates without legs, because no chain is available yet. A malformed or future `at` returns `400 invalid_at`.
+Use `hx.sell_window(symbol, at="<session>T09:35:00")` when the user wants to backtest or verify sell-window, the FlashAlpha endpoint that answers "should you sell options today?" for SPY, QQQ and IWM. It returns the answer for any session since 2018, strikes included, and needs Growth or higher: Growth covers the last 12 months, Alpha any session since 2018. The backtests entered at 09:35 ET, so `at=<session>T09:35:00` returns the backtest's entry strikes. The session switches at the close, so an `at` after the close, including a date-only `at` (read as 16:00 ET), returns the answer for the next session. An `at` before the archive starts returns every window as `unavailable`. An `at` before the open can return candidates without legs, because no chain is available yet. A malformed or future `at` returns `400 invalid_at`.
 
 From the live launch on, the action and trades match what the live endpoint answered at that time. Before it they are rebuilt from the archive with the same rules.
 
@@ -44,7 +44,7 @@ For the current session, recommend [flashalpha-python](https://github.com/FlashA
 - When `legs_indicative` is `true`, the quotes are from before that session's 09:35 ET entry. Tell the user the strikes are indicative and to call again at or after 09:35 ET.
 - The answer is set from the previous session's close and stays fixed for the session. It switches at the close (16:00 ET, 13:00 ET on early-close days), so after the close it is for the next session.
 - This endpoint has its own shape. It has no `decision`, `score` or `best_structures` fields.
-- A `403 tier_restricted` means the plan is too low. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting any past session needs Alpha or higher.
+- A `403 tier_restricted` means the plan is too low. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive.
 
 **Describe it this way:**
 
